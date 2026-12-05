@@ -1,6 +1,6 @@
 """frame-to-frame difference per shot: finds pops and dead holds"""
 import sys, subprocess, numpy as np
-FF='.mm/env/bin/ffmpeg'
+FF='./.mm/env/bin/ffmpeg'
 for s in sys.argv[1:]:
     w,h=256,144
     p=subprocess.Popen([FF,'-v','error','-i',f'out/{s}.mkv','-vf',f'scale={w}:{h}:flags=area','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)

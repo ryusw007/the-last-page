@@ -1,7 +1,7 @@
 """Concatenate out/s1..s9.mkv, mux out/soundtrack.wav, write out/film.mp4 (delivery) and dist/the-last-page.html"""
 import os, sys, subprocess, base64, argparse
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); os.chdir(ROOT)
-FF = '.mm/env/bin/ffmpeg'
+FF = './.mm/env/bin/ffmpeg'
 ap = argparse.ArgumentParser(); ap.add_argument('--rate', default='8200k'); ap.add_argument('--preset', default='slow'); ap.add_argument('--html', action='store_true'); ap.add_argument('--skip', action='store_true')
 a = ap.parse_args()
 os.makedirs('dist', exist_ok=True)
